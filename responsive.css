@@ -1,0 +1,429 @@
+/* ========================================
+   TRIVIA MASTER PRO - RESPONSIVE STYLES
+   Mobile-First Responsive Design
+   ======================================== */
+
+/* Base Mobile Styles (< 600px) */
+/* Already defined in main.css - this file extends for larger screens */
+
+/* Tablet Styles (> 600px) */
+@media (min-width: 600px) {
+  :root {
+    font-size: 18px;
+  }
+
+  .screen {
+    padding: var(--space-2xl);
+  }
+
+  /* Home Screen */
+  .categories-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-xl);
+  }
+
+  .category-card {
+    min-height: 160px;
+  }
+
+  .quick-actions {
+    max-width: 400px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* Game Screen */
+  .answers-grid {
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .question-card {
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* Results Screen */
+  .stats-grid {
+    grid-template-columns: repeat(4, 1fr);
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .action-buttons {
+    max-width: 400px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* Rankings Screen */
+  .ranking-tabs {
+    max-width: 400px;
+    margin: 0 auto var(--space-xl) auto;
+  }
+
+  .rankings-list {
+    max-width: 600px;
+    margin: 0 auto;
+  }
+}
+
+/* Desktop/PWA Styles (> 1024px) */
+@media (min-width: 1024px) {
+  .app-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-xl);
+  }
+
+  .screen {
+    background: var(--neutral-0);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-elevated);
+    min-height: 90vh;
+    position: relative;
+    overflow-y: auto;
+    width: 100%;
+    max-width: 720px;
+  }
+
+  /* PWA Desktop Enhancements */
+  .app-container {
+    padding: var(--space-lg);
+  }
+
+  .screen {
+    padding: var(--space-2xl);
+  }
+
+  /* Enhanced hover states for desktop */
+  .category-card:hover {
+    transform: translateY(-8px);
+  }
+
+  .answer-option:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-standard);
+  }
+
+  /* Larger touch targets for desktop */
+  .btn-primary, .btn-secondary {
+    min-height: 56px;
+  }
+}
+
+/* Landscape Orientation (Mobile) */
+@media (max-width: 900px) and (orientation: landscape) {
+  .screen {
+    padding: var(--space-lg);
+  }
+
+  .categories-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-md);
+  }
+
+  .category-card {
+    min-height: 120px;
+    padding: var(--space-lg);
+  }
+
+  .category-icon {
+    font-size: 24px;
+  }
+
+  .category-name {
+    font-size: 14px;
+  }
+
+  .category-questions {
+    font-size: 11px;
+  }
+}
+
+/* Large Phone Portrait (> 480px) */
+@media (min-width: 480px) and (max-width: 599px) {
+  .categories-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-xl);
+  }
+
+  .category-card {
+    min-height: 150px;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Very Small Phones (< 360px) */
+@media (max-width: 360px) {
+  .categories-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-md);
+  }
+
+  .quick-actions {
+    grid-template-columns: 1fr;
+    gap: var(--space-md);
+  }
+
+  .action-buttons {
+    grid-template-columns: 1fr;
+    gap: var(--space-md);
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ranking-tabs {
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+
+  .tab-btn {
+    border-radius: var(--radius-sm);
+  }
+}
+
+/* High DPI/Retina Displays */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  /* Sharper borders and text rendering */
+  .category-card,
+  .btn-primary,
+  .btn-secondary,
+  .answer-option {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Print Styles */
+@media print {
+  .screen {
+    position: static;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    box-shadow: none;
+    border: none;
+  }
+
+  .btn-back,
+  .btn-primary,
+  .btn-secondary,
+  .timer-display,
+  .toast-container {
+    display: none !important;
+  }
+
+  .header,
+  .game-header,
+  .ranking-header {
+    border-bottom: 2px solid #000;
+  }
+
+  .category-card,
+  .question-card,
+  .final-score-card,
+  .stat-card {
+    border: 1px solid #000;
+  }
+}
+
+/* Accessibility Enhancements */
+@media (prefers-contrast: high) {
+  :root {
+    --neutral-200: #000;
+    --neutral-300: #333;
+    --neutral-500: #666;
+    --neutral-700: #999;
+  }
+
+  .category-card,
+  .answer-option,
+  .btn-secondary {
+    border-width: 2px;
+  }
+
+  .btn-primary {
+    background: #000;
+    border: 2px solid #000;
+  }
+}
+
+/* Large Text Scaling */
+@media (min-width: 600px) and (min-height: 800px) {
+  :root {
+    font-size: 20px;
+  }
+
+  h1 { font-size: 36px; }
+  h2 { font-size: 28px; }
+  h3 { font-size: 22px; }
+
+  .question-text {
+    font-size: 22px;
+  }
+
+  .option-text {
+    font-size: 18px;
+  }
+}
+
+/* Foldable/Dual Screen Devices */
+@media (spanning: single-fold-vertical) {
+  .screen {
+    padding: var(--space-lg);
+  }
+
+  .categories-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Status Bar Safe Areas (iOS) */
+@supports (padding: max(0px)) {
+  .screen {
+    padding-left: max(var(--space-xl), env(safe-area-inset-left));
+    padding-right: max(var(--space-xl), env(safe-area-inset-right));
+    padding-top: max(var(--space-xl), env(safe-area-inset-top));
+  }
+
+  .game-header {
+    padding-top: max(var(--space-lg), env(safe-area-inset-top));
+  }
+
+  .header {
+    padding-top: max(var(--space-lg), env(safe-area-inset-top));
+  }
+}
+
+/* Notch Safe Area (iOS with notch) */
+@supports (padding: max(0px)) {
+  .app-container {
+    padding-top: env(safe-area-inset-top);
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+
+  .screen {
+    padding-top: max(var(--space-xl), calc(env(safe-area-inset-top) + var(--space-lg)));
+  }
+}
+
+/* Landscape Phone Orientation */
+@media (max-width: 900px) and (orientation: landscape) and (max-height: 500px) {
+  .header,
+  .game-header,
+  .ranking-header {
+    margin-bottom: var(--space-lg);
+    padding: var(--space-md) 0;
+  }
+
+  .section-title {
+    margin-bottom: var(--space-lg);
+  }
+
+  .categories-grid {
+    margin-bottom: var(--space-2xl);
+  }
+
+  .quick-actions {
+    margin-bottom: var(--space-2xl);
+  }
+
+  .achievements-section {
+    margin-bottom: var(--space-2xl);
+  }
+}
+
+/* Desktop Web App Optimizations */
+@media (min-width: 1024px) and (hover: hover) {
+  /* Subtle hover effects for desktop */
+  .category-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 24px rgba(108, 71, 209, 0.15);
+  }
+
+  .answer-option:hover {
+    border-color: var(--primary-400);
+    transform: translateY(-1px);
+  }
+
+  /* Keyboard navigation */
+  .answer-option:focus-visible {
+    border-color: var(--primary-500);
+    box-shadow: 0 0 0 3px rgba(108, 71, 209, 0.2);
+  }
+}
+
+/* Animation Performance Optimizations */
+@media (prefers-reduced-motion: reduce) {
+  .loading-spinner {
+    animation: none;
+  }
+
+  .loading-logo {
+    animation: none;
+  }
+
+  .results-icon {
+    animation: none;
+  }
+
+  .timer-icon {
+    animation: none;
+  }
+}
+
+/* Touch Device Optimizations */
+@media (hover: none) and (pointer: coarse) {
+  /* Larger touch targets */
+  .category-card,
+  .answer-option,
+  .btn-primary,
+  .btn-secondary {
+    min-height: var(--touch-target);
+  }
+
+  /* Remove hover effects on touch devices */
+  .category-card:hover,
+  .answer-option:hover,
+  .btn-primary:hover,
+  .btn-secondary:hover {
+    transform: none;
+  }
+
+  /* Add active states */
+  .category-card:active,
+  .answer-option:active,
+  .btn-primary:active,
+  .btn-secondary:active {
+    transform: scale(0.95);
+  }
+}
+
+/* Container Queries Support */
+@supports (container-type: inline-size) {
+  .categories-grid {
+    container-type: inline-size;
+  }
+
+  @container (max-width: 400px) {
+    .category-card {
+      padding: var(--space-lg);
+    }
+
+    .category-name {
+      font-size: 14px;
+    }
+  }
+}

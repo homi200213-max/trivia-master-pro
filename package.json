@@ -1,0 +1,170 @@
+{
+  "name": "trivia-master-pro",
+  "version": "1.0.0",
+  "description": "A modern Progressive Web App (PWA) for trivia games with multiple categories, scoring system, and achievements",
+  "main": "index.html",
+  "scripts": {
+    "start": "serve -s . -l 3000",
+    "dev": "serve -s . -l 3000",
+    "build": "echo 'No build process needed for PWA'",
+    "test": "echo 'No tests specified yet'",
+    "lighthouse": "lighthouse http://localhost:3000 --output html --output-path ./lighthouse-report.html --only-categories=performance,accessibility,best-practices,pwa",
+    "audit": "npm run lighthouse",
+    "serve": "serve -s . -l 3000",
+    "deploy:gh-pages": "echo 'Deploy to GitHub Pages manually or via Actions'",
+    "deploy:netlify": "netlify deploy --prod --dir=.",
+    "deploy:vercel": "vercel --prod",
+    "validate": "node scripts/validate.js"
+  },
+  "keywords": [
+    "trivia",
+    "pwa",
+    "progressive-web-app",
+    "quiz",
+    "questions",
+    "games",
+    "offline",
+    "responsive",
+    "mobile-first",
+    "service-worker",
+    "web-app",
+    "entertainment"
+  ],
+  "author": {
+    "name": "MiniMax Agent",
+    "email": "contact@triviamaster.com",
+    "url": "https://triviamaster.com"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/usuario/trivia-master-pro.git"
+  },
+  "bugs": {
+    "url": "https://github.com/usuario/trivia-master-pro/issues"
+  },
+  "homepage": "https://triviamaster.com",
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead",
+    "not ie 11"
+  ],
+  "devDependencies": {
+    "lighthouse": "^11.0.0",
+    "serve": "^14.0.0"
+  },
+  "dependencies": {},
+  "pwa": {
+    "name": "Trivia Master Pro",
+    "short_name": "Trivia Master",
+    "description": "La mejor app de trivia para desafiar tu conocimiento!",
+    "theme_color": "#8A63FF",
+    "background_color": "#F8F7FC",
+    "display": "standalone",
+    "orientation": "portrait-primary",
+    "status_bar": "black-translucent",
+    "icons": [
+      {
+        "src": "icons/icon-72.png",
+        "sizes": "72x72",
+        "type": "image/png"
+      },
+      {
+        "src": "icons/icon-96.png",
+        "sizes": "96x96",
+        "type": "image/png"
+      },
+      {
+        "src": "icons/icon-128.png",
+        "sizes": "128x128",
+        "type": "image/png"
+      },
+      {
+        "src": "icons/icon-144.png",
+        "sizes": "144x144",
+        "type": "image/png"
+      },
+      {
+        "src": "icons/icon-152.png",
+        "sizes": "152x152",
+        "type": "image/png"
+      },
+      {
+        "src": "icons/icon-192.png",
+        "sizes": "192x192",
+        "type": "image/png"
+      },
+      {
+        "src": "icons/icon-384.png",
+        "sizes": "384x384",
+        "type": "image/png"
+      },
+      {
+        "src": "icons/icon-512.png",
+        "sizes": "512x512",
+        "type": "image/png"
+      }
+    ],
+    "splash": {
+      "640x1136": "icons/splash-640x1136.png",
+      "750x1334": "icons/splash-750x1334.png",
+      "828x1792": "icons/splash-828x1792.png",
+      "1125x2436": "icons/splash-1125x2436.png",
+      "1242x2208": "icons/splash-1242x2208.png",
+      "1242x2688": "icons/splash-1242x2688.png",
+      "1536x2048": "icons/splash-1536x2048.png",
+      "1668x2224": "icons/splash-1668x2224.png",
+      "1668x2388": "icons/splash-1668x2388.png",
+      "1668x2388": "icons/splash-1668x2388.png",
+      "2048x2732": "icons/splash-2048x2732.png",
+      "2048x2732": "icons/splash-2048x2732.png"
+    },
+    "shortcuts": [
+      {
+        "name": "Jugar Aleatorio",
+        "short_name": "Jugar",
+        "description": "Comenzar un juego de trivia aleatorio",
+        "url": "/?action=random",
+        "icons": [{ "src": "icons/shortcut-play.png", "sizes": "96x96" }]
+      },
+      {
+        "name": "Rankings",
+        "short_name": "Rankings",
+        "description": "Ver clasificaciones y puntuaciones",
+        "url": "/?action=rankings",
+        "icons": [{ "src": "icons/shortcut-trophy.png", "sizes": "96x96" }]
+      },
+      {
+        "name": "Logros",
+        "short_name": "Logros",
+        "description": "Ver tus logros y achievements",
+        "url": "/?action=achievements",
+        "icons": [{ "src": "icons/shortcut-achievement.png", "sizes": "96x96" }]
+      }
+    ],
+    "related_applications": [],
+    "prefer_related_applications": false
+  },
+  "lighthouse": {
+    "ci": {
+      "collect": {
+        "url": ["http://localhost:3000/"],
+        "numberOfRuns": 3
+      },
+      "assert": {
+        "preset": "lighthouse:recommended",
+        "assertions": {
+          "categories:performance": ["warn", {"minScore": 0.8}],
+          "categories:accessibility": ["error", {"minScore": 0.9}],
+          "categories:best-practices": ["warn", {"minScore": 0.8}],
+          "categories:seo": ["warn", {"minScore": 0.8}],
+          "categories:pwa": ["error", {"minScore": 1}]
+        }
+      }
+    }
+  }
+}
