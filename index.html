@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trivia Master Pro - Juegos de Trivia</title>
+    <meta name="description" content="¡La mejor app de trivia para desafiar tu conocimiento! Múltiples categorías, puntuación y ranking.">
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#8A63FF">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Trivia Master">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://unpkg.com/lucide@latest/dist/umd/lucide.css">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/responsive.css">
+    
+    <!-- Service Worker -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js')
+                    .then(registration => console.log('SW registered'))
+                    .catch(error => console.log('SW registration failed'));
+            });
+        }
+    </script>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="loading-screen">
+        <div class="loading-content">
+            <div class="loading-logo">🧠</div>
+            <div class="loading-text">Trivia Master Pro</div>
+            <div class="loading-spinner"></div>
+        </div>
+    </div>
+
+    <!-- App Container -->
+    <div id="app" class="app-container" style="display: none;">
+        
+        <!-- Home Screen -->
+        <div id="homeScreen" class="screen active">
+            <div class="header">
+                <h1 class="app-title">🧠 Trivia Master Pro</h1>
+                <div class="user-stats">
+                    <div class="stat-item">
+                        <span class="stat-number" id="totalScore">0</span>
+                        <span class="stat-label">Puntos</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" id="streakCount">0</span>
+                        <span class="stat-label">Racha</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content">
+                <div class="section-title">¿Listo para el desafío?</div>
+                
+                <div class="categories-grid">
+                    <div class="category-card" data-category="general">
+                        <div class="category-icon">🌟</div>
+                        <div class="category-name">Conocimiento General</div>
+                        <div class="category-questions">50+ preguntas</div>
+                    </div>
+                    
+                    <div class="category-card" data-category="sports">
+                        <div class="category-icon">⚽</div>
+                        <div class="category-name">Deportes</div>
+                        <div class="category-questions">30+ preguntas</div>
+                    </div>
+                    
+                    <div class="category-card" data-category="science">
+                        <div class="category-icon">🔬</div>
+                        <div class="category-name">Ciencia</div>
+                        <div class="category-questions">40+ preguntas</div>
+                    </div>
+                    
+                    <div class="category-card" data-category="history">
+                        <div class="category-icon">📚</div>
+                        <div class="category-name">Historia</div>
+                        <div class="category-questions">35+ preguntas</div>
+                    </div>
+                    
+                    <div class="category-card" data-category="entertainment">
+                        <div class="category-icon">🎬</div>
+                        <div class="category-name">Entretenimiento</div>
+                        <div class="category-questions">45+ preguntas</div>
+                    </div>
+                    
+                    <div class="category-card" data-category="geography">
+                        <div class="category-icon">🌍</div>
+                        <div class="category-name">Geografía</div>
+                        <div class="category-questions">32+ preguntas</div>
+                    </div>
+                </div>
+
+                <div class="quick-actions">
+                    <button class="btn-primary" id="startRandom">
+                        <Play class="btn-icon" size="20" />
+                        Jugar Aleatorio
+                    </button>
+                    
+                    <button class="btn-secondary" id="viewRankings">
+                        <Trophy class="btn-icon" size="20" />
+                        Rankings
+                    </button>
+                </div>
+
+                <div class="achievements-section">
+                    <div class="section-title">🏆 Logros Recientes</div>
+                    <div class="achievements-list" id="recentAchievements">
+                        <!-- Achievements will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="gameScreen" class="screen">
+            <div class="game-header">
+                <button class="btn-back" id="exitGame">
+                    <ChevronLeft size="24" />
+                </button>
+                
+                <div class="game-info">
+                    <div class="current-category" id="currentCategory">Categoría</div>
+                    <div class="question-progress">
+                        <span id="currentQuestion">1</span> / <span id="totalQuestions">10</span>
+                    </div>
+                </div>
+                
+                <div class="score-display">
+                    <span class="score-label">Puntos:</span>
+                    <span class="score-value" id="gameScore">0</span>
+                </div>
+            </div>
+
+            <div class="game-content">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+
+                <div class="question-card">
+                    <div class="question-text" id="questionText">¿Cuál es la capital de Francia?</div>
+                </div>
+
+                <div class="answers-grid">
+                    <button class="answer-option" data-option="A" id="optionA">
+                        <span class="option-letter">A</span>
+                        <span class="option-text">París</span>
+                    </button>
+                    
+                    <button class="answer-option" data-option="B" id="optionB">
+                        <span class="option-letter">B</span>
+                        <span class="option-text">Londres</span>
+                    </button>
+                    
+                    <button class="answer-option" data-option="C" id="optionC">
+                        <span class="option-letter">C</span>
+                        <span class="option-text">Madrid</span>
+                    </button>
+                    
+                    <button class="answer-option" data-option="D" id="optionD">
+                        <span class="option-letter">D</span>
+                        <span class="option-text">Roma</span>
+                    </button>
+                </div>
+
+                <div class="timer-display">
+                    <Clock class="timer-icon" size="16" />
+                    <span class="timer-text" id="timerText">15</span>s
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="resultsScreen" class="screen">
+            <div class="results-header">
+                <div class="results-icon">🎉</div>
+                <div class="results-title">¡Juego Terminado!</div>
+            </div>
+
+            <div class="results-content">
+                <div class="final-score-card">
+                    <div class="score-number" id="finalScore">85</div>
+                    <div class="score-label">Puntos Finales</div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">✅</div>
+                        <div class="stat-value" id="correctAnswers">8/10</div>
+                        <div class="stat-label">Correctas</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">🔥</div>
+                        <div class="stat-value" id="bestStreak">6</div>
+                        <div class="stat-label">Mejor Racha</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">⚡</div>
+                        <div class="stat-value" id="avgTime">8.2s</div>
+                        <div class="stat-label">Tiempo Promedio</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">🎯</div>
+                        <div class="stat-value" id="accuracy">80%</div>
+                        <div class="stat-label">Precisión</div>
+                    </div>
+                </div>
+
+                <div class="new-achievements" id="newAchievements" style="display: none;">
+                    <div class="achievements-title">🏆 ¡Nuevos Logros Desbloqueados!</div>
+                    <div class="achievements-list" id="achievementsList">
+                        <!-- New achievements will be shown here -->
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn-primary" id="playAgain">
+                        <RotateCcw class="btn-icon" size="20" />
+                        Jugar de Nuevo
+                    </button>
+                    
+                    <button class="btn-secondary" id="backToHome">
+                        <Home class="btn-icon" size="20" />
+                        Inicio
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Rankings Screen -->
+        <div id="rankingsScreen" class="screen">
+            <div class="ranking-header">
+                <button class="btn-back" id="backFromRankings">
+                    <ChevronLeft size="24" />
+                </button>
+                <h2 class="ranking-title">🏆 Rankings</h2>
+            </div>
+
+            <div class="ranking-tabs">
+                <button class="tab-btn active" data-tab="daily">Diario</button>
+                <button class="tab-btn" data-tab="weekly">Semanal</button>
+                <button class="tab-btn" data-tab="monthly">Mensual</button>
+                <button class="tab-btn" data-tab="alltime">Todos los Tiempos</button>
+            </div>
+
+            <div class="ranking-content">
+                <div class="user-ranking-card">
+                    <div class="user-position">#<span id="userPosition">47</span></div>
+                    <div class="user-info">
+                        <div class="user-name" id="userName">Tú</div>
+                        <div class="user-score" id="userBestScore">1250 pts</div>
+                    </div>
+                </div>
+
+                <div class="rankings-list" id="rankingsList">
+                    <!-- Rankings will be loaded here -->
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
